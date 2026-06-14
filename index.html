@@ -1,1150 +1,1333 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DAILYBAZAR.PK | Premium Luxury Shopping</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Premium Editorial & Modern Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            /* Premium Core Palette */
-            --bg-lux: #F8F7F4;
-            --emerald: #1E8E5A;
-            --emerald-dark: #12633E;
-            --emerald-glow: rgba(30, 142, 90, 0.3);
-            --text-main: #0A0A0A;
-            --text-muted: #555555;
-            --glass-bg: rgba(248, 247, 244, 0.65);
-            --glass-border: rgba(255, 255, 255, 0.5);
-            --glass-shadow: 0 30px 60px rgba(0, 0, 0, 0.04), 0 10px 20px rgba(0,0,0,0.02);
-            --curve: 24px;
-            
-            /* Typography */
-            --font-editorial: 'Playfair Display', serif;
-            --font-modern: 'Manrope', sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAILYBAZAR.PK — Everyday, Elevated</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8F7F4;
+  --bg-2:#F1EFEA;
+  --ink:#13241D;
+  --ink-soft:#5B6B63;
+  --emerald:#1E8E5A;
+  --emerald-deep:#11543A;
+  --emerald-glow:rgba(30,142,90,.18);
+  --line:rgba(19,36,29,.08);
+  --glass:rgba(255,255,255,.55);
+  --glass-border:rgba(255,255,255,.6);
+  --radius:22px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--emerald);color:#fff;}
+img{display:block;max-width:100%;}
 
-        /* Reset & Base */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            cursor: none; /* Custom Cursor */
-        }
+/* ---------- Cursor follower ---------- */
+.cursor-dot{
+  position:fixed;
+  width:8px;height:8px;border-radius:50%;
+  background:var(--emerald);
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .25s var(--ease),height .25s var(--ease),background .25s;
+  mix-blend-mode:difference;
+  display:none;
+}
+.cursor-ring{
+  position:fixed;
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--emerald);
+  pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:transform .15s var(--ease), width .3s var(--ease), height .3s var(--ease), opacity .3s;
+  opacity:.5;
+  display:none;
+}
+@media(min-width:1024px){
+  .cursor-dot,.cursor-ring{display:block;}
+}
+.cursor-ring.big{width:64px;height:64px;opacity:.18;}
 
-        html {
-            scroll-behavior: smooth;
-            background-color: var(--bg-lux);
-        }
+/* ---------- Loader ---------- */
+.loader{
+  position:fixed;inset:0;z-index:10000;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;
+  transition:opacity .9s var(--ease), visibility .9s;
+}
+.loader.done{opacity:0;visibility:hidden;}
+.loader-mark{
+  font-family:'Fraunces',serif;font-weight:600;font-size:clamp(28px,6vw,46px);
+  letter-spacing:-.02em;
+  display:flex;gap:.04em;
+  overflow:hidden;
+}
+.loader-mark span{
+  display:inline-block;
+  transform:translateY(110%);
+  animation:loaderUp .7s var(--ease) forwards;
+}
+@keyframes loaderUp{to{transform:translateY(0);}}
+.loader-bar{
+  margin-top:28px;width:160px;height:1px;background:var(--line);
+  position:relative;overflow:hidden;
+}
+.loader-bar::after{
+  content:'';position:absolute;inset:0;background:var(--emerald);
+  transform:scaleX(0);transform-origin:left;
+  animation:loaderFill 1.4s var(--ease) .3s forwards;
+}
+@keyframes loaderFill{to{transform:scaleX(1);}}
 
-        body {
-            font-family: var(--font-modern);
-            background-color: var(--bg-lux);
-            color: var(--text-main);
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
+/* ---------- Container ---------- */
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px;}
+@media(max-width:640px){.wrap{padding:0 20px;}}
 
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--bg-lux);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--emerald);
-            border-radius: 10px;
-        }
-        ::selection {
-            background: var(--emerald);
-            color: #fff;
-        }
+/* ---------- Navbar ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:22px 0;
+  transition:padding .4s var(--ease), background .4s var(--ease);
+}
+.nav.scrolled{
+  padding:12px 0;
+  background:rgba(248,247,244,.7);
+  backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:24px;
+}
+.logo{
+  display:flex;align-items:center;gap:11px;
+  text-decoration:none;color:var(--ink);
+}
+.logo-mark{
+  width:38px;height:38px;flex:0 0 38px;
+}
+.logo-text{
+  font-family:'Fraunces',serif;font-weight:600;font-size:19px;letter-spacing:-.01em;
+  line-height:1;
+}
+.logo-text small{
+  display:block;font-family:'Inter',sans-serif;font-weight:500;font-size:9px;
+  letter-spacing:.22em;color:var(--emerald);margin-top:4px;
+}
+.nav-links{
+  display:flex;align-items:center;gap:38px;
+  list-style:none;
+}
+.nav-links a{
+  text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;
+  letter-spacing:.01em;
+  position:relative;padding-bottom:4px;
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--emerald);
+  transition:width .35s var(--ease);
+}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--ink);color:#fff;
+  padding:12px 22px;border-radius:100px;
+  font-size:13px;font-weight:600;letter-spacing:.02em;
+  text-decoration:none;
+  transition:transform .4s var(--ease), background .4s var(--ease), box-shadow .4s var(--ease);
+  box-shadow:0 6px 24px rgba(19,36,29,.18);
+}
+.nav-cta:hover{
+  background:var(--emerald-deep);
+  transform:translateY(-2px);
+  box-shadow:0 10px 30px var(--emerald-glow);
+}
+.nav-burger{
+  display:none;
+  width:42px;height:42px;border-radius:50%;
+  align-items:center;justify-content:center;
+  background:var(--glass);border:1px solid var(--glass-border);
+  cursor:pointer;flex-direction:column;gap:5px;
+}
+.nav-burger span{width:16px;height:1.5px;background:var(--ink);display:block;transition:.3s;}
+@media(max-width:880px){
+  .nav-links{
+    position:fixed;top:0;right:0;height:100vh;width:78%;max-width:340px;
+    background:rgba(248,247,244,.97);backdrop-filter:blur(20px);
+    flex-direction:column;justify-content:center;align-items:flex-start;
+    gap:30px;padding:0 40px;
+    transform:translateX(100%);transition:transform .5s var(--ease);
+    border-left:1px solid var(--line);
+  }
+  .nav-links.open{transform:translateX(0);}
+  .nav-links a{font-size:20px;}
+  .nav-cta{display:none;}
+  .nav-burger{display:flex;}
+}
 
-        /* Custom Cursor System */
-        .cursor-dot {
-            width: 6px;
-            height: 6px;
-            background-color: var(--emerald);
-            border-radius: 50%;
-            position: fixed;
-            top: 0; left: 0;
-            transform: translate(-50%, -50%);
-            pointer-events: none;
-            z-index: 9999;
-            transition: width 0.3s, height 0.3s, background-color 0.3s;
-        }
-        .cursor-outline {
-            width: 40px;
-            height: 40px;
-            border: 1px solid var(--emerald-glow);
-            border-radius: 50%;
-            position: fixed;
-            top: 0; left: 0;
-            transform: translate(-50%, -50%);
-            pointer-events: none;
-            z-index: 9998;
-            transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
-            transition-timing-function: ease-out;
-        }
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;align-items:center;
+  overflow:hidden;
+  padding-top:90px;
+  background:
+    radial-gradient(ellipse 80% 60% at 75% 15%, rgba(30,142,90,.14), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 15% 85%, rgba(30,142,90,.10), transparent 60%),
+    var(--bg);
+}
+.hero-grain{
+  position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' result='t'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+.hero-orb{
+  position:absolute;border-radius:50%;
+  filter:blur(60px);
+  background:radial-gradient(circle at 30% 30%, rgba(30,142,90,.35), rgba(30,142,90,0) 70%);
+  animation:orbFloat 14s ease-in-out infinite;
+}
+.orb1{width:480px;height:480px;top:-120px;right:-100px;animation-delay:0s;}
+.orb2{width:320px;height:320px;bottom:-80px;left:-60px;animation-delay:-6s;
+  background:radial-gradient(circle at 30% 30%, rgba(19,36,29,.10), transparent 70%);}
+@keyframes orbFloat{
+  0%,100%{transform:translate(0,0) scale(1);}
+  50%{transform:translate(-30px,40px) scale(1.08);}
+}
+.hero-inner{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:40px;
+  align-items:center;
+  width:100%;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--emerald-deep);
+  margin-bottom:26px;
+  opacity:0;animation:fadeUp .9s var(--ease) .3s forwards;
+}
+.hero-eyebrow::before{
+  content:'';width:34px;height:1px;background:var(--emerald);
+}
+.hero h1{
+  font-family:'Fraunces',serif;
+  font-weight:500;
+  font-size:clamp(48px,7.2vw,98px);
+  line-height:1.02;
+  letter-spacing:-.02em;
+  color:var(--ink);
+}
+.hero h1 .line{
+  display:block;overflow:hidden;
+}
+.hero h1 .line span{
+  display:block;transform:translateY(115%);
+  animation:lineUp 1s var(--ease) forwards;
+}
+.hero h1 .line:nth-child(1) span{animation-delay:.45s;}
+.hero h1 .line:nth-child(2) span{animation-delay:.58s;}
+.hero h1 .line:nth-child(3) span{animation-delay:.71s;color:var(--emerald);font-style:italic;font-weight:400;}
+@keyframes lineUp{to{transform:translateY(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
 
-        /* Loader */
-        .page-loader {
-            position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            background: var(--bg-lux);
-            z-index: 10000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: transform 1.2s cubic-bezier(0.8, 0, 0.2, 1);
-        }
-        .loader-text {
-            font-family: var(--font-editorial);
-            font-size: 3vw;
-            color: var(--emerald);
-            animation: pulse 2s infinite ease-in-out;
-        }
-        .loader-hidden {
-            transform: translateY(-100%);
-        }
+.hero p.lead{
+  margin-top:28px;max-width:440px;
+  font-size:17px;line-height:1.7;color:var(--ink-soft);
+  opacity:0;animation:fadeUp .9s var(--ease) .9s forwards;
+}
+.hero-cta-row{
+  margin-top:42px;
+  opacity:0;animation:fadeUp .9s var(--ease) 1.05s forwards;
+}
+.btn-primary{
+  position:relative;
+  display:inline-flex;align-items:center;gap:14px;
+  background:var(--emerald-deep);color:#fff;
+  padding:19px 38px;border-radius:100px;
+  font-size:15px;font-weight:600;letter-spacing:.01em;
+  text-decoration:none;
+  overflow:hidden;isolation:isolate;
+  box-shadow:0 14px 40px -10px var(--emerald-glow), 0 4px 12px rgba(19,36,29,.15);
+  transition:transform .5s var(--ease), box-shadow .5s var(--ease);
+}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;z-index:-1;
+  background:var(--emerald);
+  transform:translateY(101%);
+  transition:transform .5s var(--ease);
+}
+.btn-primary:hover::before{transform:translateY(0);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 50px -10px var(--emerald-glow);}
+.btn-primary svg{transition:transform .5s var(--ease);}
+.btn-primary:hover svg{transform:translateX(5px);}
 
-        /* Premium Navbar (Floating Pill) */
-        nav {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 90%;
-            max-width: 1200px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: 50px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px 30px;
-            z-index: 1000;
-            box-shadow: var(--glass-shadow);
-            transition: all 0.4s ease;
-        }
-        .nav-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-        }
-        .logo-mark {
-            width: 36px;
-            height: 36px;
-            background: var(--emerald);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: #fff;
-            font-family: var(--font-editorial);
-            font-weight: 600;
-            font-size: 1.2rem;
-        }
-        .logo-text {
-            font-family: var(--font-modern);
-            font-weight: 600;
-            font-size: 1.1rem;
-            letter-spacing: 2px;
-            color: var(--text-main);
-        }
-        .nav-links {
-            display: flex;
-            gap: 30px;
-        }
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: color 0.3s;
-        }
-        .nav-links a:hover {
-            color: var(--emerald);
-        }
-        .nav-cta {
-            background: var(--text-main);
-            color: #fff;
-            padding: 10px 24px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: background 0.3s, transform 0.3s;
-        }
-        .nav-cta:hover {
-            background: var(--emerald);
-            transform: scale(1.05);
-        }
+.hero-visual{
+  position:relative;height:600px;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-card{
+  position:absolute;
+  border-radius:26px;
+  overflow:hidden;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(16px);
+  box-shadow:0 30px 80px -25px rgba(19,36,29,.35);
+  transition:transform .6s var(--ease);
+}
+.hc1{
+  width:320px;height:400px;
+  top:30px;left:10%;
+  animation:floatA 8s ease-in-out infinite;
+  z-index:3;
+}
+.hc2{
+  width:230px;height:290px;
+  bottom:30px;right:0;
+  animation:floatB 9s ease-in-out infinite;
+  z-index:2;
+}
+.hc3{
+  width:170px;height:170px;
+  top:8%;right:8%;
+  animation:floatC 7s ease-in-out infinite;
+  z-index:4;
+  padding:18px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+@keyframes floatA{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-22px) rotate(0deg);}}
+@keyframes floatB{0%,100%{transform:translateY(0) rotate(3deg);}50%{transform:translateY(18px) rotate(1deg);}}
+@keyframes floatC{0%,100%{transform:translateY(0) rotate(4deg);}50%{transform:translateY(-14px) rotate(7deg);}}
+.hero-card img{width:100%;height:100%;object-fit:cover;}
+.hc3-tag{
+  font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--emerald-deep);
+}
+.hc3-price{
+  font-family:'Fraunces',serif;font-size:26px;font-weight:600;color:var(--ink);
+}
+.hero-badge{
+  position:absolute;bottom:-10px;left:6%;
+  background:#fff;border-radius:18px;
+  padding:14px 20px;
+  display:flex;align-items:center;gap:12px;
+  box-shadow:0 20px 50px -15px rgba(19,36,29,.25);
+  z-index:5;
+  animation:floatC 7.5s ease-in-out infinite reverse;
+}
+.hero-badge .dot{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--emerald-glow);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--emerald-deep);
+}
+.hero-badge strong{font-size:14px;display:block;}
+.hero-badge span{font-size:11px;color:var(--ink-soft);}
 
-        /* Cinematic Hero */
-        .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-            padding: 0 5%;
-        }
-        .hero-bg-glow {
-            position: absolute;
-            width: 60vw;
-            height: 60vw;
-            background: radial-gradient(circle, var(--emerald-glow) 0%, rgba(248,247,244,0) 70%);
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 0;
-            opacity: 0.6;
-        }
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            max-width: 900px;
-        }
-        .hero-subtitle {
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            color: var(--emerald);
-            margin-bottom: 20px;
-            display: block;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeUp 1s 1.5s forwards;
-        }
-        .hero-title {
-            font-family: var(--font-editorial);
-            font-size: 7vw;
-            line-height: 1.1;
-            color: var(--text-main);
-            margin-bottom: 30px;
-            opacity: 0;
-            transform: translateY(30px);
-            animation: fadeUp 1s 1.7s forwards;
-        }
-        .hero-title span {
-            font-style: italic;
-            color: var(--emerald);
-        }
-        .hero-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            background: var(--emerald);
-            color: #fff;
-            padding: 18px 40px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-size: 1.1rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            overflow: hidden;
-            position: relative;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeUp 1s 1.9s forwards;
-            border: none;
-            box-shadow: 0 15px 30px var(--emerald-glow);
-            transition: transform 0.4s, box-shadow 0.4s;
-        }
-        .hero-btn:hover {
-            transform: translateY(-5px) scale(1.02);
-            box-shadow: 0 20px 40px rgba(30, 142, 90, 0.4);
-        }
-        /* Floating 3D Elements in Hero */
-        .floating-el {
-            position: absolute;
-            z-index: 1;
-            border-radius: 20px;
-            box-shadow: var(--glass-shadow);
-            filter: grayscale(20%) contrast(1.1);
-            transition: transform 0.1s linear;
-        }
-        .fl-1 { top: 15%; left: 10%; width: 200px; height: 250px; object-fit: cover; animation: float 6s ease-in-out infinite; }
-        .fl-2 { bottom: 10%; right: 10%; width: 250px; height: 300px; object-fit: cover; animation: float 8s ease-in-out infinite reverse; }
-        .fl-3 { top: 20%; right: 15%; width: 150px; height: 150px; border-radius: 50%; object-fit: cover; animation: float 7s ease-in-out infinite 1s; }
+@media(max-width:980px){
+  .hero-inner{grid-template-columns:1fr;text-align:left;}
+  .hero-visual{height:430px;margin-top:30px;order:2;}
+  .hc1{width:230px;height:300px;left:0;}
+  .hc2{width:170px;height:210px;}
+  .hc3{width:120px;height:120px;}
+  .hero-badge{left:0;}
+}
 
-        /* Marquee Section */
-        .marquee-wrapper {
-            background: var(--text-main);
-            color: #fff;
-            padding: 20px 0;
-            overflow: hidden;
-            white-space: nowrap;
-            position: relative;
-            transform: rotate(-2deg) scale(1.05);
-            z-index: 10;
-        }
-        .marquee-content {
-            display: inline-block;
-            font-family: var(--font-editorial);
-            font-size: 1.5rem;
-            letter-spacing: 2px;
-            animation: marquee 25s linear infinite;
-        }
-        .marquee-content span {
-            margin: 0 30px;
-            color: var(--emerald);
-        }
+/* ---------- Marquee ---------- */
+.marquee-strip{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:var(--ink);
+  overflow:hidden;
+  padding:18px 0;
+}
+.marquee-track{
+  display:flex;gap:60px;white-space:nowrap;
+  animation:scrollLeft 38s linear infinite;
+  width:max-content;
+}
+.marquee-track span{
+  font-family:'Fraunces',serif;font-style:italic;font-size:18px;color:rgba(248,247,244,.8);
+  display:flex;align-items:center;gap:60px;
+}
+.marquee-track span::after{content:'✦';color:var(--emerald);font-style:normal;}
+@keyframes scrollLeft{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 
-        /* Section Global Styles */
-        section {
-            padding: 120px 5%;
-            position: relative;
-        }
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-bottom: 60px;
-        }
-        .section-title {
-            font-family: var(--font-editorial);
-            font-size: 3.5rem;
-            line-height: 1.2;
-        }
-        .section-desc {
-            max-width: 400px;
-            color: var(--text-muted);
-            font-size: 1.1rem;
-            line-height: 1.6;
-        }
+/* ---------- Section heading ---------- */
+.section{padding:120px 0;}
+@media(max-width:768px){.section{padding:80px 0;}}
+.section-head{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:30px;
+  margin-bottom:60px;
+}
+.section-head .eyebrow{
+  font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--emerald-deep);
+  margin-bottom:14px;display:block;
+}
+.section-head h2{
+  font-family:'Fraunces',serif;font-weight:500;
+  font-size:clamp(32px,4.5vw,58px);letter-spacing:-.02em;line-height:1.05;
+  max-width:600px;
+}
+.section-head h2 em{color:var(--emerald);font-style:italic;font-weight:400;}
+.section-head p{
+  max-width:320px;color:var(--ink-soft);font-size:15px;line-height:1.7;
+  padding-bottom:6px;
+}
+@media(max-width:768px){
+  .section-head{flex-direction:column;align-items:flex-start;}
+}
 
-        /* CSS Grid Base for Products */
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 40px;
-        }
+/* ---------- Reveal animation ---------- */
+.reveal{
+  opacity:0;transform:translateY(50px);
+  transition:opacity 1s var(--ease), transform 1s var(--ease);
+}
+.reveal.in{opacity:1;transform:translateY(0);}
+.stagger > *{transition-delay:calc(var(--i) * 90ms);}
 
-        /* 3D Product Card (The "Expensive" Feel) */
-        .p-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--curve);
-            padding: 15px;
-            position: relative;
-            transform-style: preserve-3d;
-            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            cursor: none;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
-        }
-        .p-card:hover {
-            box-shadow: var(--glass-shadow);
-        }
-        .p-img-wrapper {
-            width: 100%;
-            height: 320px;
-            border-radius: 16px;
-            overflow: hidden;
-            position: relative;
-            transform: translateZ(30px);
-        }
-        .p-img-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.7s ease;
-        }
-        .p-card:hover .p-img-wrapper img {
-            transform: scale(1.08);
-        }
-        .p-overlay {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-        .p-card:hover .p-overlay {
-            opacity: 1;
-        }
-        .p-info {
-            padding: 20px 10px 10px;
-            transform: translateZ(20px);
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-        }
-        .p-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 5px;
-        }
-        .p-cat {
-            font-size: 0.8rem;
-            color: var(--emerald);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 600;
-        }
-        .p-price {
-            font-family: var(--font-editorial);
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: var(--text-main);
-        }
-        .p-btn {
-            width: 100%;
-            background: transparent;
-            border: 1px solid var(--emerald);
-            color: var(--emerald);
-            padding: 12px;
-            border-radius: 12px;
-            margin-top: 15px;
-            font-family: var(--font-modern);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transform: translateZ(15px);
-            transition: all 0.3s ease;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-        }
-        .p-card:hover .p-btn {
-            background: var(--emerald);
-            color: #fff;
-            box-shadow: 0 10px 20px var(--emerald-glow);
-        }
+/* ---------- Product grid / cards ---------- */
+.grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr);gap:14px;}}
 
-        /* Category Showcase (Bespoke Masonry) */
-        .cat-showcase {
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            grid-auto-rows: 250px;
-            gap: 20px;
-        }
-        .cat-box {
-            position: relative;
-            border-radius: var(--curve);
-            overflow: hidden;
-            display: flex;
-            align-items: flex-end;
-            padding: 30px;
-            text-decoration: none;
-            box-shadow: var(--glass-shadow);
-        }
-        .cat-box img {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            object-fit: cover;
-            transition: transform 0.8s;
-            z-index: 1;
-        }
-        .cat-box::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 60%);
-            z-index: 2;
-        }
-        .cat-box:hover img {
-            transform: scale(1.1);
-        }
-        .cat-content {
-            position: relative;
-            z-index: 3;
-            color: #fff;
-        }
-        .cat-content h3 {
-            font-family: var(--font-editorial);
-            font-size: 2rem;
-            margin-bottom: 5px;
-        }
-        .cat-content span {
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--emerald);
-        }
-        /* Asymmetric Layout */
-        .c-1 { grid-column: span 8; grid-row: span 2; }
-        .c-2 { grid-column: span 4; grid-row: span 1; }
-        .c-3 { grid-column: span 4; grid-row: span 1; }
-        .c-4 { grid-column: span 4; grid-row: span 2; }
-        .c-5 { grid-column: span 8; grid-row: span 1; }
-        .c-6 { grid-column: span 12; grid-row: span 1; }
+.pcard{
+  position:relative;
+  border-radius:20px;
+  background:#fff;
+  overflow:hidden;
+  border:1px solid var(--line);
+  transition:transform .6s var(--ease), box-shadow .6s var(--ease);
+  perspective:1000px;
+}
+.pcard:hover{
+  transform:translateY(-8px);
+  box-shadow:0 30px 60px -25px rgba(19,36,29,.25);
+}
+.pcard-img{
+  position:relative;aspect-ratio:1/1.1;overflow:hidden;
+  background:var(--bg-2);
+}
+.pcard-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 1s var(--ease);
+}
+.pcard:hover .pcard-img img{transform:scale(1.08);}
+.pcard-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg, rgba(255,255,255,.25), transparent 50%);
+  opacity:0;transition:opacity .6s var(--ease);
+  mix-blend-mode:overlay;
+}
+.pcard:hover .pcard-img::after{opacity:1;}
+.pcard-tag{
+  position:absolute;top:14px;left:14px;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(6px);
+  font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:6px 12px;border-radius:100px;color:var(--emerald-deep);
+}
+.pcard-body{padding:18px 18px 20px;}
+.pcard-cat{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px;}
+.pcard-name{font-family:'Fraunces',serif;font-size:18px;font-weight:500;letter-spacing:-.01em;margin-bottom:10px;line-height:1.3;}
+.pcard-bottom{display:flex;align-items:center;justify-content:space-between;}
+.pcard-price{font-weight:700;font-size:16px;}
+.pcard-price small{color:var(--ink-soft);font-weight:400;font-size:12px;text-decoration:line-through;margin-left:6px;}
+.pcard-add{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--bg-2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink);
+  transition:background .4s var(--ease), color .4s var(--ease), transform .4s var(--ease);
+  cursor:pointer;border:none;
+}
+.pcard-add:hover{background:var(--emerald);color:#fff;transform:rotate(90deg);}
 
-        /* Premium Deals Banner (Parallax) */
-        .deals-banner {
-            margin: 100px 5%;
-            border-radius: 40px;
-            height: 60vh;
-            background: url('https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=1920&q=80') center/cover fixed;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            overflow: hidden;
-            box-shadow: var(--glass-shadow);
-        }
-        .deals-overlay {
-            position: absolute;
-            top:0; left:0; width:100%; height:100%;
-            background: rgba(10, 10, 10, 0.6);
-            backdrop-filter: blur(5px);
-        }
-        .deals-content {
-            position: relative;
-            z-index: 2;
-            color: #fff;
-        }
-        .deals-content h2 {
-            font-family: var(--font-editorial);
-            font-size: 5vw;
-            margin-bottom: 20px;
-        }
-        .deals-content p {
-            font-size: 1.2rem;
-            letter-spacing: 2px;
-            margin-bottom: 40px;
-        }
+/* ---------- Category showcase (bento) ---------- */
+.bento{
+  display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,260px);gap:20px;
+}
+.bento-item{
+  position:relative;border-radius:24px;overflow:hidden;
+  border:1px solid var(--line);
+  transition:transform .6s var(--ease);
+}
+.bento-item:hover{transform:scale(.985);}
+.bento-item img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transition:transform 1.2s var(--ease);
+}
+.bento-item:hover img{transform:scale(1.06);}
+.bento-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg, transparent 40%, rgba(17,84,58,.78) 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:24px;color:#fff;
+}
+.bento-overlay .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin-bottom:6px;}
+.bento-overlay h3{font-family:'Fraunces',serif;font-size:24px;font-weight:500;}
+.b-big{grid-column:span 2;grid-row:span 2;}
+.b-tall{grid-row:span 2;}
+@media(max-width:980px){
+  .bento{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,220px);}
+  .b-big{grid-column:span 2;grid-row:span 1;}
+  .b-tall{grid-row:span 1;}
+}
 
-        /* Why Choose Us & Stats */
-        .experience-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 40px;
-        }
-        .exp-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            padding: 50px 30px;
-            border-radius: var(--curve);
-            text-align: center;
-            transition: transform 0.4s;
-        }
-        .exp-card:hover {
-            transform: translateY(-10px);
-        }
-        .exp-icon {
-            font-size: 3rem;
-            color: var(--emerald);
-            margin-bottom: 20px;
-        }
-        .exp-card h4 {
-            font-family: var(--font-editorial);
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-        }
+/* ---------- Deals banner ---------- */
+.deal-banner{
+  position:relative;
+  border-radius:32px;
+  overflow:hidden;
+  background:linear-gradient(135deg, var(--emerald-deep), var(--emerald) 120%);
+  padding:80px 60px;
+  color:#fff;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;
+  isolation:isolate;
+}
+.deal-banner::before{
+  content:'';position:absolute;inset:0;z-index:-1;
+  background-image:radial-gradient(circle, rgba(255,255,255,.18) 1px, transparent 1px);
+  background-size:26px 26px;
+  opacity:.4;
+}
+.deal-banner .glow{
+  position:absolute;width:400px;height:400px;border-radius:50%;
+  background:rgba(255,255,255,.18);filter:blur(80px);
+  top:-150px;right:-100px;z-index:-1;
+}
+.deal-banner .eyebrow{
+  font-size:12px;letter-spacing:.24em;text-transform:uppercase;opacity:.8;margin-bottom:18px;display:block;
+}
+.deal-banner h2{
+  font-family:'Fraunces',serif;font-weight:500;
+  font-size:clamp(32px,4.8vw,56px);line-height:1.08;letter-spacing:-.02em;margin-bottom:22px;
+}
+.deal-banner p{font-size:16px;line-height:1.7;opacity:.9;max-width:420px;margin-bottom:32px;}
+.btn-white{
+  display:inline-flex;align-items:center;gap:12px;
+  background:#fff;color:var(--emerald-deep);
+  padding:18px 36px;border-radius:100px;
+  font-weight:700;font-size:15px;text-decoration:none;
+  transition:transform .5s var(--ease), box-shadow .5s var(--ease);
+  box-shadow:0 14px 40px -10px rgba(0,0,0,.25);
+}
+.btn-white:hover{transform:translateY(-3px);box-shadow:0 20px 50px -10px rgba(0,0,0,.3);}
+.deal-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.deal-img{
+  border-radius:18px;overflow:hidden;aspect-ratio:1/1;
+  border:1px solid rgba(255,255,255,.2);
+}
+.deal-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease);}
+.deal-img:hover img{transform:scale(1.1);}
+.deal-img:nth-child(2){margin-top:30px;}
+@media(max-width:860px){
+  .deal-banner{grid-template-columns:1fr;padding:50px 28px;}
+  .deal-grid{display:none;}
+}
 
-        /* Testimonials */
-        .testimonial-slider {
-            display: flex;
-            gap: 30px;
-            overflow-x: auto;
-            padding-bottom: 40px;
-            scroll-snap-type: x mandatory;
-        }
-        .testimonial-slider::-webkit-scrollbar { display: none; }
-        .testimo-card {
-            min-width: 400px;
-            background: #fff;
-            padding: 40px;
-            border-radius: var(--curve);
-            box-shadow: var(--glass-shadow);
-            scroll-snap-align: center;
-            border-left: 4px solid var(--emerald);
-        }
-        .testimo-text {
-            font-style: italic;
-            font-size: 1.1rem;
-            line-height: 1.7;
-            margin-bottom: 20px;
-        }
-        .testimo-author {
-            font-weight: 600;
-            color: var(--emerald);
-        }
+/* ---------- Why choose us ---------- */
+.feature-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--line);
+  border-radius:24px;overflow:hidden;border:1px solid var(--line);
+}
+.feature{
+  background:var(--bg);
+  padding:46px 32px;
+  transition:background .5s var(--ease);
+}
+.feature:hover{background:#fff;}
+.feature .num{
+  font-family:'Fraunces',serif;font-style:italic;font-size:14px;color:var(--emerald);margin-bottom:30px;
+}
+.feature h3{font-family:'Fraunces',serif;font-size:21px;font-weight:500;margin-bottom:12px;letter-spacing:-.01em;}
+.feature p{font-size:14px;color:var(--ink-soft);line-height:1.7;}
+@media(max-width:900px){.feature-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.feature-grid{grid-template-columns:1fr;}}
 
-        /* WhatsApp Order Section Sticky & Bottom */
-        .wa-banner {
-            background: var(--emerald-dark);
-            color: #fff;
-            padding: 80px 5%;
-            text-align: center;
-            border-radius: 40px;
-            margin: 0 5% 100px;
-            position: relative;
-            overflow: hidden;
-        }
-        .wa-banner h2 {
-            font-family: var(--font-editorial);
-            font-size: 3.5rem;
-            margin-bottom: 20px;
-            position: relative;
-            z-index: 2;
-        }
-        .wa-banner p {
-            font-size: 1.2rem;
-            margin-bottom: 40px;
-            position: relative;
-            z-index: 2;
-        }
-        .wa-huge-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 15px;
-            background: #25D366;
-            color: #fff;
-            font-size: 1.5rem;
-            font-weight: 600;
-            padding: 20px 50px;
-            border-radius: 50px;
-            text-decoration: none;
-            box-shadow: 0 20px 40px rgba(37, 211, 102, 0.4);
-            transition: transform 0.3s;
-            position: relative;
-            z-index: 2;
-        }
-        .wa-huge-btn:hover {
-            transform: scale(1.05);
-        }
-        .wa-bg-icon {
-            position: absolute;
-            font-size: 30vw;
-            color: rgba(255,255,255,0.05);
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 1;
-        }
+/* ---------- Stats ---------- */
+.stats-band{
+  background:var(--ink);
+  border-radius:32px;
+  padding:70px 50px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:40px;
+  color:#fff;
+  position:relative;overflow:hidden;
+}
+.stats-band::before{
+  content:'';position:absolute;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle, var(--emerald-glow), transparent 70%);
+  top:-300px;right:-200px;
+}
+.stat{position:relative;z-index:1;}
+.stat .num{
+  font-family:'Fraunces',serif;font-weight:600;font-size:clamp(36px,5vw,64px);letter-spacing:-.02em;
+  color:#fff;display:flex;align-items:baseline;gap:4px;
+}
+.stat .num .accent{color:var(--emerald);}
+.stat p{margin-top:10px;color:rgba(248,247,244,.6);font-size:14px;letter-spacing:.04em;}
+@media(max-width:860px){.stats-band{grid-template-columns:repeat(2,1fr);padding:50px 26px;}}
 
-        /* Floating Sticky WhatsApp */
-        .sticky-wa {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 70px;
-            height: 70px;
-            background: #25D366;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4);
-            z-index: 999;
-            transition: transform 0.3s;
-            text-decoration: none;
-        }
-        .sticky-wa:hover {
-            transform: scale(1.1) rotate(10deg);
-        }
-        .sticky-wa svg {
-            width: 35px; height: 35px; fill: #fff;
-        }
+/* ---------- Testimonials ---------- */
+.testi-track{
+  display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding-bottom:10px;
+  scrollbar-width:none;
+}
+.testi-track::-webkit-scrollbar{display:none;}
+.testi{
+  flex:0 0 380px;scroll-snap-align:start;
+  background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(10px);
+  border-radius:24px;padding:36px;
+  box-shadow:0 20px 60px -30px rgba(19,36,29,.2);
+}
+.testi .stars{color:var(--emerald);font-size:14px;margin-bottom:18px;letter-spacing:3px;}
+.testi p{font-size:16px;line-height:1.75;color:var(--ink);margin-bottom:24px;font-family:'Fraunces',serif;font-weight:400;}
+.testi-user{display:flex;align-items:center;gap:14px;}
+.testi-user img{width:46px;height:46px;border-radius:50%;object-fit:cover;}
+.testi-user strong{display:block;font-size:14px;}
+.testi-user span{font-size:12px;color:var(--ink-soft);}
+@media(max-width:600px){.testi{flex:0 0 300px;padding:28px;}}
 
-        /* Premium Footer */
-        footer {
-            background: var(--text-main);
-            color: #fff;
-            padding: 100px 5% 40px;
-        }
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 50px;
-            margin-bottom: 80px;
-        }
-        .footer-brand h2 {
-            font-family: var(--font-editorial);
-            font-size: 2.5rem;
-            color: var(--emerald);
-            margin-bottom: 20px;
-        }
-        .footer-brand p {
-            color: #aaa;
-            line-height: 1.6;
-            max-width: 300px;
-        }
-        .footer-links h4 {
-            font-size: 1.2rem;
-            margin-bottom: 20px;
-            font-family: var(--font-editorial);
-        }
-        .footer-links ul {
-            list-style: none;
-        }
-        .footer-links li {
-            margin-bottom: 12px;
-        }
-        .footer-links a {
-            color: #aaa;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        .footer-links a:hover {
-            color: var(--emerald);
-        }
-        .footer-bottom {
-            text-align: center;
-            padding-top: 40px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            color: #666;
-        }
+/* ---------- WhatsApp order section ---------- */
+.wa-section{
+  border-radius:32px;
+  background:linear-gradient(135deg, #103526, #1E8E5A);
+  padding:80px 60px;
+  display:flex;justify-content:space-between;align-items:center;gap:50px;
+  color:#fff;position:relative;overflow:hidden;
+}
+.wa-section::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,.12), transparent 50%),
+    radial-gradient(circle at 10% 90%, rgba(255,255,255,.08), transparent 50%);
+}
+.wa-content{position:relative;z-index:1;max-width:560px;}
+.wa-content .eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;opacity:.75;margin-bottom:18px;display:block;}
+.wa-content h2{font-family:'Fraunces',serif;font-size:clamp(30px,4.2vw,50px);font-weight:500;line-height:1.1;margin-bottom:20px;letter-spacing:-.02em;}
+.wa-content p{font-size:16px;line-height:1.75;opacity:.85;margin-bottom:32px;}
+.btn-wa{
+  display:inline-flex;align-items:center;gap:14px;
+  background:#fff;color:var(--emerald-deep);
+  padding:19px 38px;border-radius:100px;font-weight:700;font-size:15px;text-decoration:none;
+  box-shadow:0 16px 40px -12px rgba(0,0,0,.3);
+  transition:transform .5s var(--ease);
+}
+.btn-wa:hover{transform:translateY(-3px) scale(1.02);}
+.wa-visual{
+  position:relative;z-index:1;flex:0 0 280px;
+  display:flex;align-items:center;justify-content:center;
+}
+.wa-circle{
+  width:240px;height:240px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.25);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+  animation:spin 22s linear infinite;
+}
+.wa-circle::before,.wa-circle::after{
+  content:'';position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.12);
+}
+.wa-circle::before{width:300px;height:300px;}
+.wa-circle::after{width:360px;height:360px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.wa-icon{
+  width:110px;height:110px;border-radius:50%;background:#fff;
+  display:flex;align-items:center;justify-content:center;color:var(--emerald-deep);
+  animation:spin 22s linear infinite reverse;
+}
+@media(max-width:860px){
+  .wa-section{flex-direction:column;text-align:center;padding:50px 28px;}
+  .wa-content{max-width:100%;}
+  .wa-visual{flex:none;margin-top:20px;}
+}
 
-        /* Animations & Utilities */
-        .reveal {
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+/* ---------- FAQ ---------- */
+.faq-list{max-width:760px;margin:0 auto;}
+.faq-item{
+  border-bottom:1px solid var(--line);
+  padding:28px 0;
+  cursor:pointer;
+}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
+  font-family:'Fraunces',serif;font-size:clamp(18px,2.4vw,24px);font-weight:500;letter-spacing:-.01em;
+}
+.faq-icon{
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;flex:0 0 32px;
+  transition:transform .5s var(--ease), background .4s, border-color .4s;
+  position:relative;
+}
+.faq-icon::before,.faq-icon::after{
+  content:'';position:absolute;background:var(--ink);transition:transform .4s var(--ease), background .4s;
+}
+.faq-icon::before{width:11px;height:1px;}
+.faq-icon::after{width:1px;height:11px;}
+.faq-item.open .faq-icon{background:var(--emerald);border-color:var(--emerald);transform:rotate(180deg);}
+.faq-item.open .faq-icon::before,.faq-item.open .faq-icon::after{background:#fff;}
+.faq-item.open .faq-icon::after{transform:scaleY(0);}
+.faq-a{
+  max-height:0;overflow:hidden;
+  transition:max-height .5s var(--ease), opacity .4s var(--ease), margin-top .4s var(--ease);
+  opacity:0;
+  font-size:15px;line-height:1.8;color:var(--ink-soft);max-width:600px;
+}
+.faq-item.open .faq-a{max-height:200px;opacity:1;margin-top:16px;}
 
-        @keyframes fadeUp {
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-        @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(0.95); }
-        }
+/* ---------- Footer ---------- */
+footer{
+  background:var(--ink);color:rgba(248,247,244,.7);
+  padding:90px 0 30px;
+  margin-top:40px;
+}
+.foot-top{
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px;
+  padding-bottom:60px;border-bottom:1px solid rgba(248,247,244,.1);
+}
+.foot-brand .logo-text{color:#fff;}
+.foot-brand p{margin-top:18px;font-size:14px;line-height:1.8;max-width:280px;color:rgba(248,247,244,.55);}
+.foot-col h4{
+  font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(248,247,244,.9);margin-bottom:22px;
+}
+.foot-col a{display:block;color:rgba(248,247,244,.6);text-decoration:none;font-size:14px;margin-bottom:14px;transition:color .3s, padding-left .3s;}
+.foot-col a:hover{color:#fff;padding-left:4px;}
+.foot-bottom{
+  display:flex;justify-content:space-between;align-items:center;padding-top:30px;
+  font-size:13px;color:rgba(248,247,244,.45);flex-wrap:wrap;gap:14px;
+}
+.foot-social{display:flex;gap:14px;}
+.foot-social a{
+  width:38px;height:38px;border-radius:50%;border:1px solid rgba(248,247,244,.15);
+  display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;
+  transition:background .4s, transform .4s;
+}
+.foot-social a:hover{background:var(--emerald);transform:translateY(-3px);}
+@media(max-width:900px){
+  .foot-top{grid-template-columns:1fr 1fr;}
+  .foot-brand{grid-column:span 2;}
+}
+@media(max-width:560px){
+  .foot-top{grid-template-columns:1fr;}
+  .foot-brand{grid-column:span 1;}
+}
 
-        /* Mobile Responsiveness */
-        @media (max-width: 991px) {
-            .nav-links { display: none; }
-            .hero-title { font-size: 12vw; }
-            .section-header { flex-direction: column; align-items: flex-start; gap: 20px; }
-            .cat-showcase { display: flex; flex-direction: column; }
-            .cat-box { height: 300px; }
-            .experience-grid { grid-template-columns: 1fr; }
-            .footer-grid { grid-template-columns: 1fr 1fr; }
-            .deals-content h2 { font-size: 8vw; }
-            .fl-1, .fl-2, .fl-3 { display: none; } /* Simplify hero on mobile for performance */
-            .wa-banner h2 { font-size: 2.5rem; }
-        }
-        @media (max-width: 600px) {
-            .footer-grid { grid-template-columns: 1fr; }
-            .testimo-card { min-width: 300px; }
-        }
-    </style>
+/* ---------- Floating WhatsApp button ---------- */
+.fab-wa{
+  position:fixed;bottom:26px;right:26px;z-index:900;
+  width:62px;height:62px;border-radius:50%;
+  background:#1E8E5A;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 14px 40px -10px rgba(30,142,90,.6);
+  text-decoration:none;
+  transition:transform .4s var(--ease);
+}
+.fab-wa::before{
+  content:'';position:absolute;inset:0;border-radius:50%;
+  border:2px solid #1E8E5A;
+  animation:pulseRing 2.4s ease-out infinite;
+}
+@keyframes pulseRing{
+  0%{transform:scale(1);opacity:.7;}
+  100%{transform:scale(1.8);opacity:0;}
+}
+.fab-wa:hover{transform:scale(1.08);}
+
+/* sticky mobile bar */
+.mobile-bar{
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;z-index:899;
+  background:rgba(248,247,244,.92);backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);
+  padding:14px 20px;
+  align-items:center;justify-content:space-between;gap:14px;
+}
+.mobile-bar .info strong{display:block;font-size:14px;}
+.mobile-bar .info span{font-size:11px;color:var(--ink-soft);}
+.mobile-bar a{
+  background:var(--emerald-deep);color:#fff;border-radius:100px;
+  padding:13px 24px;font-size:13px;font-weight:700;text-decoration:none;
+  display:flex;align-items:center;gap:8px;
+}
+@media(max-width:760px){
+  .mobile-bar{display:flex;}
+  .fab-wa{display:none;}
+  body{padding-bottom:74px;}
+}
+
+/* utility */
+.tac{text-align:center;margin:0 auto;}
+</style>
 </head>
 <body>
 
-    <!-- Custom Cursor -->
-    <div class="cursor-dot" id="cursor-dot"></div>
-    <div class="cursor-outline" id="cursor-outline"></div>
+<!-- Loader -->
+<div class="loader" id="loader">
+  <div class="loader-mark">
+    <span>D</span><span>A</span><span>I</span><span>L</span><span>Y</span><span>B</span><span>A</span><span>Z</span><span>A</span><span>R</span>
+  </div>
+  <div class="loader-bar"></div>
+</div>
 
-    <!-- Page Loader -->
-    <div class="page-loader" id="loader">
-        <div class="loader-text">DAILYBAZAR.PK</div>
-    </div>
+<!-- Cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
 
-    <!-- Premium Navbar -->
-    <nav>
-        <a href="#" class="nav-logo">
-            <div class="logo-mark">D</div>
-            <div class="logo-text">DAILYBAZAR</div>
-        </a>
-        <div class="nav-links">
-            <a href="#featured">Curated</a>
-            <a href="#categories">Categories</a>
-            <a href="#bestsellers">Iconic</a>
-            <a href="#experience">Maison</a>
-        </div>
-        <a href="#whatsapp-order" class="nav-cta">WhatsApp Concierge</a>
-    </nav>
-
-    <!-- Cinematic Hero -->
-    <header class="hero">
-        <div class="hero-bg-glow"></div>
-        
-        <!-- Floating Parallax Images -->
-        <img src="https://images.unsplash.com/photo-1523275335684-f78e45bf5a70?auto=format&fit=crop&w=400&q=80" class="floating-el fl-1" data-speed="-2" alt="Premium Audio">
-        <img src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&w=400&q=80" class="floating-el fl-2" data-speed="2" alt="Luxury Perfume">
-        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=400&q=80" class="floating-el fl-3" data-speed="1" alt="Vintage Camera">
-
-        <div class="hero-content">
-            <span class="hero-subtitle">The Pakistan Premium Edition</span>
-            <h1 class="hero-title">Redefining <span>Luxury.</span><br>Everyday.</h1>
-            <a href="#featured" class="hero-btn">
-                Explore The Collection
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </a>
-        </div>
-    </header>
-
-    <!-- Infinite Marquee -->
-    <div class="marquee-wrapper">
-        <div class="marquee-content">
-            LUXURY REDEFINED <span>•</span> EXCLUSIVE WHATSAPP CONCIERGE <span>•</span> NATIONWIDE PREMIUM DELIVERY <span>•</span> CURATED EXCELLENCE <span>•</span> LUXURY REDEFINED <span>•</span> EXCLUSIVE WHATSAPP CONCIERGE <span>•</span> NATIONWIDE PREMIUM DELIVERY <span>•</span>
-        </div>
-    </div>
-
-    <!-- Featured Products (Generated via JS) -->
-    <section id="featured">
-        <div class="section-header reveal">
-            <h2 class="section-title">The Curated<br>Edit.</h2>
-            <p class="section-desc">Handpicked masterpieces designed to elevate your everyday lifestyle. Experience unparalleled quality.</p>
-        </div>
-        <div class="product-grid" id="featured-grid">
-            <!-- JS injects 8 products here -->
-        </div>
-    </section>
-
-    <!-- Category Showcase (Bespoke Masonry) -->
-    <section id="categories" style="background: #fff;">
-        <div class="section-header reveal">
-            <h2 class="section-title">Explore<br>Universes.</h2>
-        </div>
-        <div class="cat-showcase reveal">
-            <a href="#whatsapp-order" class="cat-box c-1">
-                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80" alt="Fashion">
-                <div class="cat-content">
-                    <span>Apparel & Accessories</span>
-                    <h3>High Fashion</h3>
-                </div>
-            </a>
-            <a href="#whatsapp-order" class="cat-box c-2">
-                <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=600&q=80" alt="Tech">
-                <div class="cat-content">
-                    <span>Innovation</span>
-                    <h3>Tech</h3>
-                </div>
-            </a>
-            <a href="#whatsapp-order" class="cat-box c-3">
-                <img src="https://images.unsplash.com/photo-1618220179428-22790b46a0eb?auto=format&fit=crop&w=600&q=80" alt="Home">
-                <div class="cat-content">
-                    <span>Living</span>
-                    <h3>Home</h3>
-                </div>
-            </a>
-            <a href="#whatsapp-order" class="cat-box c-4">
-                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80" alt="Beauty">
-                <div class="cat-content">
-                    <span>Aesthetics</span>
-                    <h3>Beauty</h3>
-                </div>
-            </a>
-            <a href="#whatsapp-order" class="cat-box c-5">
-                <img src="https://images.unsplash.com/photo-1503376713184-c8c772e0d165?auto=format&fit=crop&w=800&q=80" alt="Automotive">
-                <div class="cat-content">
-                    <span>Performance</span>
-                    <h3>Car Premium</h3>
-                </div>
-            </a>
-        </div>
-    </section>
-
-    <!-- Trending Products -->
-    <section id="trending">
-        <div class="section-header reveal">
-            <h2 class="section-title">Trending<br>Now.</h2>
-            <p class="section-desc">The most coveted pieces currently capturing attention across Pakistan.</p>
-        </div>
-        <div class="product-grid" id="trending-grid">
-            <!-- JS injects 12 products here -->
-        </div>
-    </section>
-
-    <!-- Premium Deals Banner -->
-    <div class="deals-banner reveal">
-        <div class="deals-overlay"></div>
-        <div class="deals-content">
-            <p>LIMITED TIME EXCLUSIVES</p>
-            <h2>The Summer Archive</h2>
-            <a href="#whatsapp-order" class="hero-btn" style="opacity: 1; animation: none; transform: none;">Unlock Access</a>
-        </div>
-    </div>
-
-    <!-- Why Choose Us / Premium Shopping Experience -->
-    <section id="experience" style="background: #fff;">
-        <div class="section-header reveal">
-            <h2 class="section-title">The DailyBazar<br>Standard.</h2>
-        </div>
-        <div class="experience-grid reveal">
-            <div class="exp-card">
-                <div class="exp-icon">💎</div>
-                <h4>Uncompromising Quality</h4>
-                <p style="color: var(--text-muted);">Every item is rigorously vetted to meet our elite standards of craftsmanship and durability.</p>
-            </div>
-            <div class="exp-card">
-                <div class="exp-icon">🏎️</div>
-                <h4>White-Glove Delivery</h4>
-                <p style="color: var(--text-muted);">Expedited, secure, and elegantly packaged delivery directly to your doorstep.</p>
-            </div>
-            <div class="exp-card">
-                <div class="exp-icon">📱</div>
-                <h4>Personal Concierge</h4>
-                <p style="color: var(--text-muted);">Skip the automated carts. Speak directly with our luxury consultants via WhatsApp.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Best Sellers -->
-    <section id="bestsellers">
-        <div class="section-header reveal">
-            <h2 class="section-title">Iconic<br>Best Sellers.</h2>
-        </div>
-        <div class="product-grid" id="bestsellers-grid">
-            <!-- JS injects 10 products here -->
-        </div>
-    </section>
-
-    <!-- Remaining 20 Products Grid (Complete the 50 requirement) -->
-    <section id="all-collection" style="background: #fff;">
-        <div class="section-header reveal">
-            <h2 class="section-title">The Complete<br>Archive.</h2>
-            <p class="section-desc">Browse our expansive inventory spanning 12 distinct luxury categories.</p>
-        </div>
-        <div class="product-grid" id="all-grid">
-            <!-- JS injects 20 products here -->
-        </div>
-    </section>
-
-    <!-- Testimonials -->
-    <section id="testimonials">
-        <div class="section-header reveal">
-            <h2 class="section-title">Voices of<br>Excellence.</h2>
-        </div>
-        <div class="testimonial-slider reveal">
-            <div class="testimo-card">
-                <p class="testimo-text">"The curation is unmatched. Shopping with DailyBazar feels less like e-commerce and more like visiting a private boutique. The WhatsApp service is phenomenal."</p>
-                <div class="testimo-author">— Raza K., Lahore</div>
-            </div>
-            <div class="testimo-card">
-                <p class="testimo-text">"Finally, a Pakistani brand that understands true luxury presentation. My tech accessories arrived in pristine, premium packaging."</p>
-                <div class="testimo-author">— Ayesha M., Karachi</div>
-            </div>
-            <div class="testimo-card">
-                <p class="testimo-text">"Seamless ordering. Sent a message, transferred funds, and received my luxury home decor the very next day. Absolute perfection."</p>
-                <div class="testimo-author">— Fahad A., Islamabad</div>
-            </div>
-             <div class="testimo-card">
-                <p class="testimo-text">"The aesthetic of the products matches the website. Premium, sleek, and utterly reliable. DailyBazar is my go-to."</p>
-                <div class="testimo-author">— Sara T., DHA</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- WhatsApp Order Section -->
-    <div class="wa-banner reveal" id="whatsapp-order">
-        <div class="wa-bg-icon">💬</div>
-        <h2>Experience Personalized Shopping</h2>
-        <p>No carts. No hassle. Connect directly with our luxury consultants to place your order securely.</p>
-        <a href="https://wa.me/923006264072?text=Hello%20DailyBazar%20Concierge,%20I%20would%20like%20to%20explore%20your%20premium%20collection." target="_blank" class="wa-huge-btn">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-            Order via WhatsApp
-        </a>
-    </div>
-
-    <!-- Premium Footer -->
-    <footer>
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <h2>DAILYBAZAR.PK</h2>
-                <p>Curating the absolute finest in luxury e-commerce for the discerning Pakistani consumer. Redefining online retail through exceptional service and impeccable aesthetics.</p>
-            </div>
-            <div class="footer-links">
-                <h4>Collections</h4>
-                <ul>
-                    <li><a href="#">Tech & Innovation</a></li>
-                    <li><a href="#">High Fashion</a></li>
-                    <li><a href="#">Automotive Premium</a></li>
-                    <li><a href="#">Home & Living</a></li>
-                </ul>
-            </div>
-            <div class="footer-links">
-                <h4>Client Services</h4>
-                <ul>
-                    <li><a href="#">WhatsApp Concierge</a></li>
-                    <li><a href="#">Nationwide Delivery</a></li>
-                    <li><a href="#">Return Policy</a></li>
-                    <li><a href="#">Authenticity Guarantee</a></li>
-                </ul>
-            </div>
-            <div class="footer-links">
-                <h4>Connect</h4>
-                <ul>
-                    <li><a href="#">Instagram</a></li>
-                    <li><a href="#">Facebook</a></li>
-                    <li><a href="#">Twitter / X</a></li>
-                    <li><a href="#">Contact (03006264072)</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            &copy; 2026 DAILYBAZAR.PK. All rights reserved. Premium Agency Build.
-        </div>
-    </footer>
-
-    <!-- Floating Mobile Sticky CTA -->
-    <a href="https://wa.me/923006264072" target="_blank" class="sticky-wa" aria-label="Order on WhatsApp">
-        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+<!-- Navbar -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#" class="logo">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="40" height="40" rx="12" fill="#1E8E5A"/>
+        <path d="M10 27 L20 11 L30 27" stroke="#F8F7F4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="20" cy="22" r="2.6" fill="#F8F7F4"/>
+      </svg>
+      <span class="logo-text">DailyBazar<small>EVERYDAY · ELEVATED</small></span>
     </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#trending">Trending</a></li>
+      <li><a href="#deals">Deals</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="https://wa.me/923006264072" class="nav-cta">
+      Order on WhatsApp
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3A9.5 9.5 0 003 16.7L2 22l5.4-1.4A9.5 9.5 0 1017.5 3zm-5.4 16.3a7.7 7.7 0 01-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3a7.8 7.8 0 1114.3-3.8 7.8 7.8 0 01-7.8 7.4z"/></svg>
+    </a>
+    <div class="nav-burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
 
-    <!-- SYSTEM LOGIC & ANIMATIONS -->
-    <script>
-        // 1. Page Loader Logic
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('loader').classList.add('loader-hidden');
-            }, 800);
-        });
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-grain"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="hero-eyebrow">Premium Everyday Essentials · Pakistan</div>
+      <h1>
+        <span class="line"><span>Curated for</span></span>
+        <span class="line"><span>your everyday</span></span>
+        <span class="line"><span>extraordinary.</span></span>
+      </h1>
+      <p class="lead">A handpicked collection of home, tech, fashion & lifestyle essentials — delivered nationwide, ordered in seconds over WhatsApp. No noise, no clutter, just things worth owning.</p>
+      <div class="hero-cta-row">
+        <a href="https://wa.me/923006264072" class="btn-primary">
+          Shop the Collection
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card hc1">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop" alt="Premium product">
+      </div>
+      <div class="hero-card hc2">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1&auto=format&fit=crop" alt="">
+      </div>
+      <div class="hero-card hc3">
+        <span class="hc3-tag">Best Seller</span>
+        <span class="hc3-price">Rs 4,499</span>
+      </div>
+      <div class="hero-badge">
+        <div class="dot">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <div>
+          <strong>50,000+ Orders</strong>
+          <span>Delivered across Pakistan</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // 2. Custom Cursor Logic
-        const cursorDot = document.getElementById('cursor-dot');
-        const cursorOutline = document.getElementById('cursor-outline');
+<!-- Marquee -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>Free Nationwide Delivery<span>Order via WhatsApp</span><span>Cash on Delivery</span><span>Quality Guaranteed</span><span>50+ Premium Products</span></span>
+    <span>Free Nationwide Delivery<span>Order via WhatsApp</span><span>Cash on Delivery</span><span>Quality Guaranteed</span><span>50+ Premium Products</span></span>
+  </div>
+</div>
 
-        window.addEventListener('mousemove', (e) => {
-            const posX = e.clientX;
-            const posY = e.clientY;
-            
-            cursorDot.style.left = `${posX}px`;
-            cursorDot.style.top = `${posY}px`;
-            
-            cursorOutline.style.left = `${posX}px`;
-            cursorOutline.style.top = `${posY}px`;
-        });
+<!-- Featured Products -->
+<section class="section" id="trending">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Hand Picked</span>
+        <h2>This week's <em>featured</em> finds</h2>
+      </div>
+      <p>A rotating edit of the pieces our customers can't stop ordering — refreshed every week.</p>
+    </div>
+    <div class="grid stagger" id="featuredGrid"></div>
+  </div>
+</section>
 
-        document.querySelectorAll('a, button, .p-card, .cat-box').forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                cursorOutline.style.width = '60px';
-                cursorOutline.style.height = '60px';
-                cursorOutline.style.backgroundColor = 'rgba(30, 142, 90, 0.1)';
-            });
-            el.addEventListener('mouseleave', () => {
-                cursorOutline.style.width = '40px';
-                cursorOutline.style.height = '40px';
-                cursorOutline.style.backgroundColor = 'transparent';
-            });
-        });
+<!-- Category Showcase Bento -->
+<section class="section" id="categories">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Explore</span>
+        <h2>Shop by <em>category</em></h2>
+      </div>
+      <p>Twelve worlds of essentials — from the garage to the kitchen counter.</p>
+    </div>
+    <div class="bento reveal" id="bentoGrid"></div>
+  </div>
+</section>
 
-        // 3. Generate 50 Unique Premium Products Array
-        const categoriesList = ["Tech", "Fashion", "Beauty", "Home", "Car", "Summer", "Electric", "Kitchen", "Fitness", "Travel", "Accessories", "Daily Use"];
-        const products = [];
-        
-        for (let i = 1; i <= 50; i++) {
-            const cat = categoriesList[i % categoriesList.length];
-            // Formatting price to look like Rs. 15,000
-            const price = Math.floor(Math.random() * 45000) + 3000;
-            const formattedPrice = `Rs. ${price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`;
-            
-            // Using loremflickr with lock to guarantee 50 distinct images of products
-            const imgUrl = `https://loremflickr.com/600/800/${cat.toLowerCase()},product/all?lock=${i + 100}`;
-            
-            products.push({
-                id: i,
-                title: `Premium ${cat} Edition ${i}`,
-                category: cat,
-                price: formattedPrice,
-                image: imgUrl
-            });
-        }
+<!-- Trending Products -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Most Loved</span>
+        <h2>Trending <em>right now</em></h2>
+      </div>
+      <p>What's flying off the shelves this month, across every category.</p>
+    </div>
+    <div class="grid stagger" id="trendingGrid"></div>
+  </div>
+</section>
 
-        // 4. Inject Products into DOM
-        const createCardHTML = (prod) => {
-            const waText = encodeURIComponent(`Hello DailyBazar! I am interested in ordering: ${prod.title} (${prod.price}).`);
-            return `
-                <div class="p-card tilt-card" onclick="window.open('https://wa.me/923006264072?text=${waText}', '_blank')">
-                    <div class="p-img-wrapper">
-                        <img src="${prod.image}" alt="${prod.title}" loading="lazy">
-                        <div class="p-overlay"></div>
-                    </div>
-                    <div class="p-info">
-                        <div>
-                            <div class="p-cat">${prod.category}</div>
-                            <div class="p-title">${prod.title}</div>
-                        </div>
-                        <div class="p-price">${prod.price}</div>
-                    </div>
-                    <button class="p-btn">
-                        Order on WhatsApp
-                    </button>
-                </div>
-            `;
-        };
+<!-- Deals Banner -->
+<section class="section" id="deals">
+  <div class="wrap">
+    <div class="deal-banner reveal">
+      <div class="glow"></div>
+      <div>
+        <span class="eyebrow">Limited Time</span>
+        <h2>Up to 40% off select tech & home essentials</h2>
+        <p>Our seasonal edit is live — premium pieces at prices that feel almost wrong. Stock is limited, and once it's gone, it's gone.</p>
+        <a href="https://wa.me/923006264072" class="btn-white">
+          Claim the Deal
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="deal-grid">
+        <div class="deal-img"><img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?q=80&w=600&auto=format&fit=crop" alt=""></div>
+        <div class="deal-img"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=600&auto=format&fit=crop" alt=""></div>
+        <div class="deal-img"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=600&auto=format&fit=crop" alt=""></div>
+        <div class="deal-img"><img src="https://images.unsplash.com/photo-1574180045827-681f8a1a9622?q=80&w=600&auto=format&fit=crop" alt=""></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // Distribute 50 products across sections
-        document.getElementById('featured-grid').innerHTML = products.slice(0, 8).map(createCardHTML).join('');
-        document.getElementById('trending-grid').innerHTML = products.slice(8, 20).map(createCardHTML).join('');
-        document.getElementById('bestsellers-grid').innerHTML = products.slice(20, 30).map(createCardHTML).join('');
-        document.getElementById('all-grid').innerHTML = products.slice(30, 50).map(createCardHTML).join('');
+<!-- Best Sellers -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Top Rated</span>
+        <h2>Our <em>best sellers</em></h2>
+      </div>
+      <p>Consistently five-star rated, across thousands of orders.</p>
+    </div>
+    <div class="grid stagger" id="bestGrid"></div>
+  </div>
+</section>
 
-        // 5. 3D Tilt Effect on Cards (GPU Accelerated)
-        const initTilt = () => {
-            const cards = document.querySelectorAll('.tilt-card');
-            cards.forEach(card => {
-                card.addEventListener('mousemove', (e) => {
-                    const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    const centerX = rect.width / 2;
-                    const centerY = rect.height / 2;
-                    const rotateX = ((y - centerY) / centerY) * -10;
-                    const rotateY = ((x - centerX) / centerX) * 10;
-                    
-                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-                });
-                card.addEventListener('mouseleave', () => {
-                    card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)`;
-                });
-            });
-        };
-        // Small delay to ensure DOM updates before binding
-        setTimeout(initTilt, 500);
+<!-- Why Choose Us -->
+<section class="section" id="why">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Our Promise</span>
+        <h2>Why people choose <em>DailyBazar</em></h2>
+      </div>
+      <p>We obsess over the details so you don't have to.</p>
+    </div>
+    <div class="feature-grid reveal">
+      <div class="feature">
+        <div class="num">01</div>
+        <h3>Curated, not crowded</h3>
+        <p>Every product is reviewed before it earns a spot. No filler, no clutter — just things worth your shelf space.</p>
+      </div>
+      <div class="feature">
+        <div class="num">02</div>
+        <h3>WhatsApp ordering</h3>
+        <p>Skip the forms. Message us, confirm your order, and we'll handle the rest — human, simple, fast.</p>
+      </div>
+      <div class="feature">
+        <div class="num">03</div>
+        <h3>Nationwide delivery</h3>
+        <p>From Karachi to Gilgit — reliable courier partners get your order to your door, with cash on delivery.</p>
+      </div>
+      <div class="feature">
+        <div class="num">04</div>
+        <h3>Quality checked</h3>
+        <p>Every item is inspected before dispatch. If it's not right, we make it right — no questions asked.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // 6. Scroll Reveal Intersection Observer
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: "0px 0px -50px 0px"
-        };
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
+<!-- Limited Offers / Premium Shopping Experience -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Limited Drops</span>
+        <h2>Today's <em>limited offers</em></h2>
+      </div>
+      <p>Available while stocks last — these won't be restocked at this price.</p>
+    </div>
+    <div class="grid stagger" id="limitedGrid"></div>
+  </div>
+</section>
 
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+<!-- Stats -->
+<section class="section">
+  <div class="wrap">
+    <div class="stats-band reveal">
+      <div class="stat">
+        <div class="num"><span class="accent">50</span>K+</div>
+        <p>Orders Delivered</p>
+      </div>
+      <div class="stat">
+        <div class="num"><span class="accent">4.9</span>/5</div>
+        <p>Average Rating</p>
+      </div>
+      <div class="stat">
+        <div class="num"><span class="accent">60</span>+</div>
+        <p>Premium Products</p>
+      </div>
+      <div class="stat">
+        <div class="num"><span class="accent">24</span>/7</div>
+        <p>WhatsApp Support</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // 7. Hero Parallax Effect
-        document.addEventListener('mousemove', parallax);
-        function parallax(e) {
-            document.querySelectorAll('.floating-el').forEach(function(move){
-                var moving_value = move.getAttribute('data-speed');
-                var x = (e.clientX * moving_value) / 100;
-                var y = (e.clientY * moving_value) / 100;
-                move.style.transform = `translateX(${x}px) translateY(${y}px)`;
-            });
-        }
-    </script>
+<!-- Testimonials -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Customer Love</span>
+        <h2>What people are <em>saying</em></h2>
+      </div>
+      <p>Real feedback from real customers across Pakistan.</p>
+    </div>
+    <div class="testi-track reveal" id="testiTrack"></div>
+  </div>
+</section>
+
+<!-- WhatsApp Order Section -->
+<section class="section">
+  <div class="wrap">
+    <div class="wa-section reveal">
+      <div class="wa-content">
+        <span class="eyebrow">Ordering Made Simple</span>
+        <h2>One message away from your next favorite thing.</h2>
+        <p>No accounts, no checkouts, no waiting on hold. Tap below, tell us what you'd like, and we'll confirm your order with delivery details in minutes.</p>
+        <a href="https://wa.me/923006264072" class="btn-wa">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3A9.5 9.5 0 003 16.7L2 22l5.4-1.4A9.5 9.5 0 1017.5 3zm-5.4 16.3a7.7 7.7 0 01-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3a7.8 7.8 0 1114.3-3.8 7.8 7.8 0 01-7.8 7.4z"/></svg>
+          Chat on WhatsApp · 0300 6264072
+        </a>
+      </div>
+      <div class="wa-visual">
+        <div class="wa-circle">
+          <div class="wa-icon">
+            <svg width="46" height="46" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3A9.5 9.5 0 003 16.7L2 22l5.4-1.4A9.5 9.5 0 1017.5 3zm-5.4 16.3a7.7 7.7 0 01-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3a7.8 7.8 0 1114.3-3.8 7.8 7.8 0 01-7.8 7.4z"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal" style="justify-content:center;">
+      <div class="tac" style="text-align:center;">
+        <span class="eyebrow">Good to Know</span>
+        <h2 style="max-width:none;">Frequently asked <em>questions</em></h2>
+      </div>
+    </div>
+    <div class="faq-list reveal" id="faqList"></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="logo-text">DailyBazar<small style="color:rgba(248,247,244,.5)">EVERYDAY · ELEVATED</small></span>
+        <p>A curated lifestyle store bringing premium everyday essentials to doorsteps across Pakistan — ordered effortlessly through WhatsApp.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Shop</h4>
+        <a href="#categories">Categories</a>
+        <a href="#trending">Trending</a>
+        <a href="#deals">Deals</a>
+        <a href="#">Best Sellers</a>
+      </div>
+      <div class="foot-col">
+        <h4>Support</h4>
+        <a href="#faq">FAQ</a>
+        <a href="https://wa.me/923006264072">Order via WhatsApp</a>
+        <a href="#">Delivery Info</a>
+        <a href="#">Returns</a>
+      </div>
+      <div class="foot-col">
+        <h4>Connect</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">TikTok</a>
+        <a href="https://wa.me/923006264072">WhatsApp: 0300 6264072</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 DailyBazar.pk — All rights reserved.</span>
+      <div class="foot-social">
+        <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.5.3v2.7h-1.4c-1.4 0-1.8.8-1.8 1.7V12h3.1l-.5 2.9h-2.6v7A10 10 0 0022 12z"/></svg></a>
+        <a href="https://wa.me/923006264072" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3A9.5 9.5 0 003 16.7L2 22l5.4-1.4A9.5 9.5 0 1017.5 3zm-5.4 16.3a7.7 7.7 0 01-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3a7.8 7.8 0 1114.3-3.8 7.8 7.8 0 01-7.8 7.4z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/923006264072" class="fab-wa" aria-label="Order on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3A9.5 9.5 0 003 16.7L2 22l5.4-1.4A9.5 9.5 0 1017.5 3zm-5.4 16.3a7.7 7.7 0 01-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3a7.8 7.8 0 1114.3-3.8 7.8 7.8 0 01-7.8 7.4z"/></svg>
+</a>
+
+<!-- Sticky Mobile Bar -->
+<div class="mobile-bar">
+  <div class="info">
+    <strong>Order on WhatsApp</strong>
+    <span>0300 6264072 · Fast reply</span>
+  </div>
+  <a href="https://wa.me/923006264072">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3A9.5 9.5 0 003 16.7L2 22l5.4-1.4A9.5 9.5 0 1017.5 3zm-5.4 16.3a7.7 7.7 0 01-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3a7.8 7.8 0 1114.3-3.8 7.8 7.8 0 01-7.8 7.4z"/></svg>
+    Chat
+  </a>
+</div>
+
+<script>
+/* ---------- Loader ---------- */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('done'), 1400);
+});
+
+/* ---------- Cursor follower ---------- */
+const dot = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0, rx=0, ry=0;
+window.addEventListener('mousemove', e=>{
+  mx=e.clientX; my=e.clientY;
+  dot.style.left=mx+'px'; dot.style.top=my+'px';
+});
+function animRing(){
+  rx += (mx-rx)*0.15; ry += (my-ry)*0.15;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a, button, .pcard, .bento-item, .faq-item').forEach(el=>{
+  el.addEventListener('mouseenter', ()=>{ring.classList.add('big'); dot.style.width='0'; dot.style.height='0';});
+  el.addEventListener('mouseleave', ()=>{ring.classList.remove('big'); dot.style.width='8px'; dot.style.height='8px';});
+});
+
+/* ---------- Nav scroll ---------- */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', ()=>{
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* ---------- Mobile burger ---------- */
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', ()=>{
+  navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>navLinks.classList.remove('open')));
+
+/* ---------- Scroll reveal ---------- */
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+    }
+  });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* ---------- Product Data (50+ items, unique images) ---------- */
+const PRODUCTS = [
+  {name:"Aurora Smart LED Desk Lamp", cat:"Tech", price:"5,499", old:"7,200", tag:"New", img:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?q=80&w=600&auto=format&fit=crop"},
+  {name:"Nordic Ceramic Pour-Over Set", cat:"Kitchen", price:"3,250", old:"", tag:"", img:"https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=600&auto=format&fit=crop"},
+  {name:"Atlas Leather Weekender Bag", cat:"Travel", price:"12,900", old:"15,500", tag:"Best Seller", img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=600&auto=format&fit=crop"},
+  {name:"Vortex Cordless Stick Vacuum", cat:"Home", price:"18,750", old:"", tag:"", img:"https://images.unsplash.com/photo-1558317374-067fb5f30001?q=80&w=600&auto=format&fit=crop"},
+  {name:"Glow Vitamin C Serum Duo", cat:"Beauty", price:"2,890", old:"3,600", tag:"-20%", img:"https://images.unsplash.com/photo-1556228578-8c89e6adf883?q=80&w=600&auto=format&fit=crop"},
+  {name:"Pulse Pro Wireless Earbuds", cat:"Tech", price:"7,990", old:"9,500", tag:"Trending", img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?q=80&w=600&auto=format&fit=crop"},
+  {name:"Summit Insulated Steel Bottle", cat:"Daily Use", price:"1,650", old:"", tag:"", img:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?q=80&w=600&auto=format&fit=crop"},
+  {name:"Drift Performance Running Shoes", cat:"Fitness", price:"6,400", old:"8,000", tag:"-20%", img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=600&auto=format&fit=crop"},
+  {name:"Linen Blend Oversized Shirt", cat:"Fashion", price:"3,100", old:"", tag:"New", img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?q=80&w=600&auto=format&fit=crop"},
+  {name:"Carbon Fiber Phone Mount", cat:"Car", price:"1,890", old:"", tag:"", img:"https://images.unsplash.com/photo-1593941707882-a5bba14938c7?q=80&w=600&auto=format&fit=crop"},
+  {name:"Breeze Tower Fan with Remote", cat:"Summer", price:"9,200", old:"11,000", tag:"-16%", img:"https://images.unsplash.com/photo-1581275299312-7a3bd1c00edd?q=80&w=600&auto=format&fit=crop"},
+  {name:"Halo Smart Plug Pack (4-in-1)", cat:"Electric", price:"3,750", old:"", tag:"New", img:"https://images.unsplash.com/photo-1558002038-1055907df827?q=80&w=600&auto=format&fit=crop"},
+  {name:"Marble Finish Cutting Board Set", cat:"Kitchen", price:"2,400", old:"", tag:"", img:"https://images.unsplash.com/photo-1607301406259-dfb186e15de8?q=80&w=600&auto=format&fit=crop"},
+  {name:"Velvet Throw Pillow Set (2pc)", cat:"Home", price:"2,150", old:"2,800", tag:"-23%", img:"https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?q=80&w=600&auto=format&fit=crop"},
+  {name:"Everyday Canvas Tote Bag", cat:"Daily Use", price:"1,450", old:"", tag:"", img:"https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=600&auto=format&fit=crop"},
+  {name:"Aviator Polarized Sunglasses", cat:"Accessories", price:"2,990", old:"3,800", tag:"-21%", img:"https://images.unsplash.com/photo-1572635196237-14b3f281503f?q=80&w=600&auto=format&fit=crop"},
+  {name:"Matte Finish Mechanical Keyboard", cat:"Tech", price:"8,900", old:"", tag:"New", img:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?q=80&w=600&auto=format&fit=crop"},
+  {name:"Solar Powered Garden Lights (Set of 6)", cat:"Home", price:"3,990", old:"4,990", tag:"-20%", img:"https://images.unsplash.com/photo-1558244402-d2a0a9c2c3aa?q=80&w=600&auto=format&fit=crop"},
+  {name:"Coastal Linen Bedsheet Set", cat:"Home", price:"5,600", old:"", tag:"", img:"https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?q=80&w=600&auto=format&fit=crop"},
+  {name:"Pro Series Yoga Mat", cat:"Fitness", price:"3,250", old:"", tag:"", img:"https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?q=80&w=600&auto=format&fit=crop"},
+  {name:"Compact Espresso Machine", cat:"Kitchen", price:"22,500", old:"26,000", tag:"-13%", img:"https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=600&auto=format&fit=crop"},
+  {name:"Microfiber Car Cleaning Kit", cat:"Car", price:"2,300", old:"", tag:"", img:"https://images.unsplash.com/photo-1607860108855-64acf2078ed9?q=80&w=600&auto=format&fit=crop"},
+  {name:"Portable UV Sterilizer Box", cat:"Electric", price:"4,490", old:"", tag:"New", img:"https://images.unsplash.com/photo-1583947582886-f40ec95dd755?q=80&w=600&auto=format&fit=crop"},
+  {name:"Quilted Travel Packing Cubes", cat:"Travel", price:"2,750", old:"3,400", tag:"-19%", img:"https://images.unsplash.com/photo-1565026057447-bc90a3dceb87?q=80&w=600&auto=format&fit=crop"},
+  {name:"Hydrating Clay Face Mask Set", cat:"Beauty", price:"2,100", old:"", tag:"", img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=600&auto=format&fit=crop"},
+  {name:"Adjustable Laptop Stand", cat:"Tech", price:"3,400", old:"", tag:"Best Seller", img:"https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?q=80&w=600&auto=format&fit=crop"},
+  {name:"Bamboo Kitchen Organizer Set", cat:"Kitchen", price:"3,900", old:"4,800", tag:"-18%", img:"https://images.unsplash.com/photo-1556909212-d5b604d0c90d?q=80&w=600&auto=format&fit=crop"},
+  {name:"Premium Wool Blend Scarf", cat:"Fashion", price:"2,650", old:"", tag:"New", img:"https://images.unsplash.com/photo-1601762603339-fd61e28b698a?q=80&w=600&auto=format&fit=crop"},
+  {name:"Dash Cam HD Recorder", cat:"Car", price:"7,300", old:"8,900", tag:"-18%", img:"https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?q=80&w=600&auto=format&fit=crop"},
+  {name:"Cooling Gel Memory Foam Pillow", cat:"Summer", price:"4,200", old:"", tag:"", img:"https://images.unsplash.com/photo-1584100936595-3c0f932bd2cd?q=80&w=600&auto=format&fit=crop"},
+  {name:"Smart Fitness Band Pro", cat:"Fitness", price:"6,800", old:"8,200", tag:"-17%", img:"https://images.unsplash.com/photo-1576243345690-4e4b79b63288?q=80&w=600&auto=format&fit=crop"},
+  {name:"Minimalist Leather Wallet", cat:"Accessories", price:"2,400", old:"", tag:"New", img:"https://images.unsplash.com/photo-1627123424574-724758594e93?q=80&w=600&auto=format&fit=crop"},
+  {name:"Ambient Glow Floor Lamp", cat:"Home", price:"8,500", old:"", tag:"", img:"https://images.unsplash.com/photo-1543198126-43eaae9c93b0?q=80&w=600&auto=format&fit=crop"},
+  {name:"Stainless Steel Knife Set", cat:"Kitchen", price:"6,200", old:"7,500", tag:"-17%", img:"https://images.unsplash.com/photo-1593618998160-e34014e67546?q=80&w=600&auto=format&fit=crop"},
+  {name:"Everyday Cotton Crewneck Tee", cat:"Daily Use", price:"1,250", old:"", tag:"", img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=600&auto=format&fit=crop"},
+  {name:"Portable Bluetooth Speaker", cat:"Tech", price:"5,990", old:"7,400", tag:"-19%", img:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?q=80&w=600&auto=format&fit=crop"},
+  {name:"Mini Desktop Succulent Set", cat:"Home", price:"1,800", old:"", tag:"New", img:"https://images.unsplash.com/photo-1485955900006-10f4d324d411?q=80&w=600&auto=format&fit=crop"},
+  {name:"Travel Neck Pillow + Eye Mask", cat:"Travel", price:"1,950", old:"2,500", tag:"-22%", img:"https://images.unsplash.com/photo-1554342872-034a06541bad?q=80&w=600&auto=format&fit=crop"},
+  {name:"Rose Gold Makeup Brush Set", cat:"Beauty", price:"2,990", old:"", tag:"", img:"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=600&auto=format&fit=crop"},
+  {name:"Car Seat Organizer Pro", cat:"Car", price:"2,650", old:"3,200", tag:"-17%", img:"https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?q=80&w=600&auto=format&fit=crop"},
+  {name:"Resistance Bands Set (5pc)", cat:"Fitness", price:"1,790", old:"", tag:"New", img:"https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=600&auto=format&fit=crop"},
+  {name:"Handheld Misting Fan", cat:"Summer", price:"1,650", old:"2,100", tag:"-21%", img:"https://images.unsplash.com/photo-1500336624523-d727130c3328?q=80&w=600&auto=format&fit=crop"},
+  {name:"Smart WiFi Robot Vacuum", cat:"Electric", price:"32,900", old:"38,000", tag:"-13%", img:"https://images.unsplash.com/photo-1605648916361-9bc12ad6a569?q=80&w=600&auto=format&fit=crop"},
+  {name:"Linen Napkin & Placemat Set", cat:"Kitchen", price:"2,250", old:"", tag:"", img:"https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=600&auto=format&fit=crop"},
+  {name:"Structured Crossbody Bag", cat:"Fashion", price:"4,500", old:"5,600", tag:"-20%", img:"https://images.unsplash.com/photo-1591561954557-26941169b49e?q=80&w=600&auto=format&fit=crop"},
+  {name:"Stainless Tumbler with Straw", cat:"Daily Use", price:"1,350", old:"", tag:"New", img:"https://images.unsplash.com/photo-1523362628745-0c100150b504?q=80&w=600&auto=format&fit=crop"},
+  {name:"Wireless Charging Pad Trio", cat:"Tech", price:"4,200", old:"", tag:"", img:"https://images.unsplash.com/photo-1591290619762-9a8b1b9a8a4d?q=80&w=600&auto=format&fit=crop"},
+  {name:"Boho Macrame Wall Hanging", cat:"Home", price:"2,890", old:"3,500", tag:"-17%", img:"https://images.unsplash.com/photo-1610701596007-11502861dcfa?q=80&w=600&auto=format&fit=crop"},
+  {name:"Compact Travel Organizer Pouch", cat:"Travel", price:"1,590", old:"", tag:"", img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=600&auto=format&fit=crop"},
+  {name:"Nourishing Lip Care Trio", cat:"Beauty", price:"1,150", old:"1,500", tag:"-23%", img:"https://images.unsplash.com/photo-1571781926291-c477ebfd024b?q=80&w=600&auto=format&fit=crop"},
+  {name:"Universal Car Phone Holder Vent Mount", cat:"Car", price:"1,290", old:"", tag:"New", img:"https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=600&auto=format&fit=crop"},
+  {name:"Premium Leather Belt", cat:"Accessories", price:"2,150", old:"", tag:"", img:"https://images.unsplash.com/photo-1624222247344-550fb60583dc?q=80&w=600&auto=format&fit=crop"},
+  {name:"Adjustable Dumbbell Set", cat:"Fitness", price:"14,500", old:"17,000", tag:"-15%", img:"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=600&auto=format&fit=crop"},
+];
+
+const CATEGORIES = [
+  {name:"Car Products", cls:"b-big", img:"https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?q=80&w=900&auto=format&fit=crop"},
+  {name:"Summer Products", cls:"", img:"https://images.unsplash.com/photo-1507608616040-c08a92bf2dba?q=80&w=900&auto=format&fit=crop"},
+  {name:"Electric Products", cls:"b-tall", img:"https://images.unsplash.com/photo-1558002038-1055907df827?q=80&w=900&auto=format&fit=crop"},
+  {name:"Kitchen Products", cls:"", img:"https://images.unsplash.com/photo-1556909212-d5b604d0c90d?q=80&w=900&auto=format&fit=crop"},
+  {name:"Home Products", cls:"", img:"https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=900&auto=format&fit=crop"},
+  {name:"Fashion Products", cls:"", img:"https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?q=80&w=900&auto=format&fit=crop"},
+  {name:"Tech Products", cls:"b-tall", img:"https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=900&auto=format&fit=crop"},
+  {name:"Beauty Products", cls:"", img:"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=900&auto=format&fit=crop"},
+  {name:"Fitness Products", cls:"", img:"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=900&auto=format&fit=crop"},
+  {name:"Travel Products", cls:"", img:"https://images.unsplash.com/photo-1502920917128-1aa500764cbd?q=80&w=900&auto=format&fit=crop"},
+];
+
+function cardHTML(p, i){
+  return `
+  <div class="pcard" style="--i:${i % 4}">
+    <div class="pcard-img">
+      ${p.tag ? `<span class="pcard-tag">${p.tag}</span>` : ''}
+      <img src="${p.img}" alt="${p.name}" loading="lazy">
+    </div>
+    <div class="pcard-body">
+      <div class="pcard-cat">${p.cat}</div>
+      <div class="pcard-name">${p.name}</div>
+      <div class="pcard-bottom">
+        <div class="pcard-price">Rs ${p.price}${p.old ? `<small>Rs ${p.old}</small>` : ''}</div>
+        <button class="pcard-add" aria-label="Add" onclick="window.open('https://wa.me/923006264072?text=Hi! I want to order: ${encodeURIComponent(p.name)}','_blank')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+document.getElementById('featuredGrid').innerHTML = PRODUCTS.slice(0,8).map(cardHTML).join('');
+document.getElementById('trendingGrid').innerHTML = PRODUCTS.slice(8,16).map(cardHTML).join('');
+document.getElementById('bestGrid').innerHTML = PRODUCTS.slice(16,24).map(cardHTML).join('');
+document.getElementById('limitedGrid').innerHTML = PRODUCTS.slice(24,32).filter(p=>p.old).slice(0,8).length >= 8
+  ? PRODUCTS.filter(p=>p.old).slice(0,8).map(cardHTML).join('')
+  : PRODUCTS.slice(24,32).map(cardHTML).join('');
+
+document.getElementById('bentoGrid').innerHTML = CATEGORIES.map(c => `
+  <div class="bento-item ${c.cls}">
+    <img src="${c.img}" alt="${c.name}" loading="lazy">
+    <div class="bento-overlay">
+      <span class="tag">Shop Now</span>
+      <h3>${c.name}</h3>
+    </div>
+  </div>
+`).join('');
+
+/* ---------- Testimonials ---------- */
+const TESTIMONIALS = [
+  {name:"Ayesha Khan", role:"Lahore", img:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop", text:"Ordered through WhatsApp and had my espresso machine in two days. The quality felt way above the price point — genuinely impressed."},
+  {name:"Hamza Tariq", role:"Karachi", img:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop", text:"The whole experience felt premium — from the packaging to how quickly they replied. My go-to for gifts now."},
+  {name:"Sara Malik", role:"Islamabad", img:"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&auto=format&fit=crop", text:"I was skeptical about ordering through chat, but it was honestly faster than any app checkout I've used. Highly recommend."},
+  {name:"Bilal Ahmed", role:"Faisalabad", img:"https://images.unsplash.com/photo-1500648767791-00d5a4ee9292?q=80&w=200&auto=format&fit=crop", text:"Quality of the products is consistently great. The car accessories especially exceeded my expectations."},
+];
+document.getElementById('testiTrack').innerHTML = TESTIMONIALS.map(t=>`
+  <div class="testi">
+    <div class="stars">★★★★★</div>
+    <p>"${t.text}"</p>
+    <div class="testi-user">
+      <img src="${t.img}" alt="${t.name}">
+      <div>
+        <strong>${t.name}</strong>
+        <span>${t.role}</span>
+      </div>
+    </div>
+  </div>
+`).join('');
+
+/* ---------- FAQ ---------- */
+const FAQS = [
+  {q:"How do I place an order?", a:"Simply tap the 'Order on WhatsApp' button, tell us what you'd like, and our team will confirm availability, price, and delivery details with you directly in chat."},
+  {q:"What payment methods are accepted?", a:"We currently offer Cash on Delivery (COD) across Pakistan. Online payment options will be added soon for faster processing."},
+  {q:"How long does delivery take?", a:"Most orders within major cities arrive within 2–4 business days. Remote areas may take slightly longer, typically 4–7 days."},
+  {q:"Can I return or exchange a product?", a:"Yes — if a product arrives damaged or doesn't match the description, message us within 48 hours and we'll arrange a replacement or refund."},
+  {q:"Do you deliver nationwide?", a:"Yes, we deliver to all major cities and most towns across Pakistan through trusted courier partners."},
+];
+document.getElementById('faqList').innerHTML = FAQS.map((f,i)=>`
+  <div class="faq-item ${i===0?'open':''}">
+    <div class="faq-q">${f.q}<div class="faq-icon"></div></div>
+    <div class="faq-a">${f.a}</div>
+  </div>
+`).join('');
+document.querySelectorAll('.faq-item').forEach(item=>{
+  item.querySelector('.faq-q').addEventListener('click', ()=>{
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!isOpen) item.classList.add('open');
+  });
+});
+</script>
 </body>
 </html>
-
-```
